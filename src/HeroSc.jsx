@@ -7,14 +7,14 @@ import Footer from "./Footer";
 function HeroSc(){
     return(
         <div>
-        <section className="hero">
-        
+       <section className="hero">
+       <div className="hero-bg"></div> 
         <h1>Welcome to Pet Adoption</h1>
-        <p>Discover the joy of companionship! At Pet Adoption, we connect 
-            loving families with adorable pets waiting for a forever home. 
-            Find your furry soulmate today and make a lifelong friend!</p>
-    
-    </section>
+         <p>Discover the joy of companionship! At Pet Adoption, we connect 
+          loving families with adorable pets waiting for a forever home. 
+          Find your furry soulmate today and make a lifelong friend!
+          </p>
+        </section>
     <AboutSc/>
     <PetSc/>
     <PetRegistrationForm/>

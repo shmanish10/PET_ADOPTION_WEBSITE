@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 const ContactSection = () => {
   return (<div>
     <div className="contact-section">
+       <h1>Contact Us</h1>
       <div className="contact-container">
         {/* Left Section */}
         <div className="contact-left">

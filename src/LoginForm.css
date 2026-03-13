@@ -4,8 +4,9 @@
     justify-content: center;
     background: linear-gradient(to right, #6b5281 , rgb(119, 93, 93));
     align-items: center;
-    height: 90vh;
+    height: 100vh;
     background-color: #f4f7fc;
+    box-sizing: border-box;
   }
   
   .login-form {
@@ -138,3 +139,23 @@
     }
   }
   
+  @media (max-width: 768px) {
+  .login-container {
+    padding: 20px;
+    height: auto; /* allow scroll if needed */
+  }
+
+  .login-form {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .forgot-password {
+    text-align: center;
+  }
+}

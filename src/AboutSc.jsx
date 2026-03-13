@@ -15,11 +15,6 @@ return(
     rescues, and foster homes to bring you pets who are ready to bring happiness to your life. 
     Each pet on our site is carefully vetted, healthy, and waiting for a family to call their own.</p>
 
-   <p> Our mission goes beyond just finding homes; it’s about creating lasting connections and building 
-    a supportive community. We know that adopting a pet is a big decision, and we’re here to offer guidance,
-    resources, and advice to make your experience as seamless as possible. From the first click to bringing
-    your new best friend home, we’re with you every step of the way.</p>
-  
   <p>Why adopt? Because when you adopt, you’re saving a life. You are giving a pet the chance to experience the love, comfort, and care they deserve. 
     Whether you’re a first-time adopter or a seasoned pet parent, there’s always a perfect match waiting 
     for you here at PET ADOPTION.</p>

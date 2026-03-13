@@ -1,20 +1,29 @@
 import { useState } from "react";
-import "./LoginForm.css"; 
-import { Link } from "react-router-dom";
+import { supabase } from "./lib/supabase";
+import "./LoginForm.css";
+import { Link, useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
+
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
-  const [message, setMessage] = useState(""); 
+
+  const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+
+    setFormData({
+      ...formData,
+      [name]: value
+    });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.email || !formData.password) {
@@ -22,25 +31,37 @@ const LoginForm = () => {
       return;
     }
 
-    if (formData.email === "user@example.com" && formData.password === "password123") {
-      setMessage("Login successfully");
-    } else {
-      setMessage("Invalid email or password.");
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: formData.email,
+      password: formData.password
+    });
+
+    if (error) {
+      setMessage(error.message);
+      return;
     }
+
+    setMessage("Login successful!");
+
+    setTimeout(() => {
+      navigate("/");
+    }, 1000);
   };
 
   return (
     <div className="login-container">
-      {message && <div className="message">{message}</div>} 
+
+      {message && <div className="message">{message}</div>}
 
       <form className="login-form" onSubmit={handleSubmit}>
+
         <h2>Login</h2>
 
-        
         <label htmlFor="email">
-          <span className="required"></span> Email
+          Email
         </label>
-        <input       
+
+        <input
           type="email"
           className="inputs"
           id="email"
@@ -51,10 +72,10 @@ const LoginForm = () => {
           required
         />
 
-    
         <label htmlFor="password">
-          <span className="required"></span> Password
+          Password
         </label>
+
         <input
           type="password"
           className="inputs"
@@ -73,15 +94,18 @@ const LoginForm = () => {
         <button type="submit">Login</button>
 
         <p className="signup-text">
-          <span>Don’t have an account?</span> <Link to="/signupform">Sign up</Link>
+          <span>Don’t have an account?</span>
+          <Link to="/signupform">Sign up</Link>
         </p>
 
         <p className="terms-text">
           By signing in, you agree to our{" "}
-          <Link to="/terms-and-conditions">Terms and Conditions</Link>, <Link to="/privacy-policy">Privacy Policy</Link>.
-
+          <Link to="/terms-and-conditions">Terms and Conditions</Link>,{" "}
+          <Link to="/privacy-policy">Privacy Policy</Link>.
         </p>
+
       </form>
+
     </div>
   );
 };
